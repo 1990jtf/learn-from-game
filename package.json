@@ -1,0 +1,10 @@
+{
+  "name": "math-sprite-adventure-g2",
+  "version": "1.0.0",
+  "description": "数精灵大冒险：小学二年级数学（人教版上下册）互动闯关游戏",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/math-logic.test.mjs"
+  },
+  "license": "MIT"
+}

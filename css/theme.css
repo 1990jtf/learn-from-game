@@ -1,0 +1,321 @@
+/* ==========================================================
+   数精灵大冒险 · Storybook Tactile Theme & Design Tokens
+   ========================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-sky-top: #c7ecff;
+  --bg-sky-mid: #eaf7ff;
+  --bg-cream: #fffdf5;
+  --surface-card: #ffffff;
+  --surface-soft: #f8fafc;
+  --surface-warm: #fff8e7;
+
+  /* Ink */
+  --ink-dark: #1e293b;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+
+  /* Vibrant Kid-Friendly Accents (with 3D shadow pair) */
+  --blue: #0ea5e9;
+  --blue-dark: #0284c7;
+  --blue-soft: #e0f2fe;
+
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --green-soft: #dcfce7;
+
+  --amber: #f59e0b;
+  --amber-dark: #d97706;
+  --amber-soft: #fef3c7;
+
+  --coral: #fb7185;
+  --coral-dark: #e11d48;
+  --coral-soft: #ffe4e6;
+
+  --purple: #8b5cf6;
+  --purple-dark: #7c3aed;
+  --purple-soft: #ede9fe;
+
+  --teal: #14b8a6;
+  --teal-dark: #0d9488;
+  --teal-soft: #ccfbf1;
+
+  /* Place Value Colors (Classroom Standard) */
+  --pv-ones: #0ea5e9;
+  --pv-tens: #f59e0b;
+  --pv-hundreds: #10b981;
+  --pv-thousands: #8b5cf6;
+
+  /* Radii & Shadows */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 10px 28px rgba(30, 41, 59, 0.08), 0 3px 0 rgba(148, 163, 184, 0.25);
+  --shadow-float: 0 18px 40px rgba(14, 165, 233, 0.16);
+
+  /* Typography */
+  --font-rounded: "PingFang SC", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Microsoft YaHei", "Nunito", system-ui, -apple-system, sans-serif;
+  --font-num: "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", "PingFang SC", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-rounded);
+  color: var(--ink-dark);
+  background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 34%, var(--bg-cream) 100%);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+/* ==========================================================
+   Chunky 3D Tactile Buttons (Nintendo / Duolingo feel)
+   ========================================================== */
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #ffffff;
+  background: var(--blue);
+  box-shadow: 0 5px 0 var(--blue-dark), 0 8px 16px rgba(2, 132, 199, 0.22);
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+  position: relative;
+}
+
+.btn-3d:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--blue-dark), 0 12px 20px rgba(2, 132, 199, 0.25);
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--blue-dark), 0 3px 6px rgba(2, 132, 199, 0.2);
+}
+
+.btn-3d:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-green {
+  background: var(--green);
+  box-shadow: 0 5px 0 var(--green-dark), 0 8px 16px rgba(22, 163, 74, 0.22);
+}
+.btn-green:hover:not(:disabled) {
+  box-shadow: 0 7px 0 var(--green-dark), 0 12px 20px rgba(22, 163, 74, 0.25);
+}
+.btn-green:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--green-dark);
+}
+
+.btn-amber {
+  background: var(--amber);
+  box-shadow: 0 5px 0 var(--amber-dark), 0 8px 16px rgba(217, 119, 6, 0.22);
+}
+.btn-amber:hover:not(:disabled) {
+  box-shadow: 0 7px 0 var(--amber-dark), 0 12px 20px rgba(217, 119, 6, 0.25);
+}
+.btn-amber:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--amber-dark);
+}
+
+.btn-coral {
+  background: var(--coral);
+  box-shadow: 0 5px 0 var(--coral-dark), 0 8px 16px rgba(225, 29, 72, 0.22);
+}
+.btn-coral:hover:not(:disabled) {
+  box-shadow: 0 7px 0 var(--coral-dark), 0 12px 20px rgba(225, 29, 72, 0.25);
+}
+.btn-coral:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--coral-dark);
+}
+
+.btn-purple {
+  background: var(--purple);
+  box-shadow: 0 5px 0 var(--purple-dark), 0 8px 16px rgba(124, 58, 237, 0.22);
+}
+.btn-purple:hover:not(:disabled) {
+  box-shadow: 0 7px 0 var(--purple-dark), 0 12px 20px rgba(124, 58, 237, 0.25);
+}
+.btn-purple:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--purple-dark);
+}
+
+.btn-white {
+  background: #ffffff;
+  color: var(--ink-dark);
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 5px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.08);
+}
+.btn-white:hover:not(:disabled) {
+  box-shadow: 0 7px 0 #cbd5e1, 0 10px 18px rgba(15, 23, 42, 0.1);
+}
+.btn-white:active:not(:disabled) {
+  box-shadow: 0 2px 0 #cbd5e1;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 14px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn-lg {
+  min-height: 56px;
+  padding: 14px 32px;
+  font-size: 20px;
+}
+
+/* ==========================================================
+   Sky Clouds & Ambient Animations
+   ========================================================== */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sun-glow {
+  position: absolute;
+  top: -70px;
+  right: 6%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(254, 240, 138, 0.25) 55%, transparent 72%);
+  animation: sunPulse 6s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  filter: drop-shadow(0 6px 12px rgba(14, 165, 233, 0.08));
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 140px;
+  height: 44px;
+  top: 72px;
+  left: 6%;
+  animation: cloudDrift 34s linear infinite;
+}
+.cloud-1::before { width: 64px; height: 64px; top: -28px; left: 22px; }
+.cloud-1::after { width: 48px; height: 48px; top: -18px; right: 20px; }
+
+.cloud-2 {
+  width: 110px;
+  height: 36px;
+  top: 140px;
+  right: 18%;
+  opacity: 0.72;
+  animation: cloudDrift 46s linear infinite reverse;
+}
+.cloud-2::before { width: 52px; height: 52px; top: -22px; left: 16px; }
+.cloud-2::after { width: 40px; height: 40px; top: -14px; right: 16px; }
+
+.cloud-3 {
+  width: 160px;
+  height: 48px;
+  top: 220px;
+  left: 42%;
+  opacity: 0.55;
+  animation: cloudDrift 58s linear infinite;
+}
+.cloud-3::before { width: 72px; height: 72px; top: -32px; left: 28px; }
+.cloud-3::after { width: 54px; height: 54px; top: -20px; right: 26px; }
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-30px); }
+  50% { transform: translateX(45px); }
+  100% { transform: translateX(-30px); }
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.09); opacity: 1; }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.86) translateY(14px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes bounceJoy {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-12px) scale(1.06); }
+  65% { transform: translateY(-3px) scale(0.98); }
+}
+
+@keyframes wiggleGentle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes starPop {
+  0% { transform: scale(0) rotate(-35deg); opacity: 0; }
+  65% { transform: scale(1.28) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.anim-pop { animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-joy { animation: bounceJoy 0.55s ease; }
+.anim-wiggle { animation: wiggleGentle 0.4s ease; }
+.anim-float { animation: floatBob 3.2s ease-in-out infinite; }
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.num-font {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
