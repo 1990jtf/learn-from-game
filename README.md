@@ -29,7 +29,9 @@
 
 ## 🚀 如何开始玩
 
-方式一（最简单）：直接用浏览器（Chrome / Safari / Edge）双击打开 [index.html](file:///Users/hangbiao/code/pro/learn-form-game/index.html) 即可畅玩！
+- **在线畅玩（Cloudflare Pages）**：https://learn-from-game.pages.dev
+- **在线备用（GitHub Pages）**：https://1990jtf.github.io/learn-from-game/
+- **本地免服务打开**：直接用浏览器（Chrome / Safari / Edge）双击打开 [index.html](./index.html) 即可畅玩！
 
 方式二（本地服务启动）：
 ```bash
