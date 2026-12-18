@@ -49,10 +49,17 @@
       tone(760, 0.08, 'triangle', 0.12, 0.03);
     },
     playCorrect(combo = 1) {
-      const shift = Math.min(combo - 1, 6) * 30;
-      tone(523 + shift, 0.13, 'triangle', 0.17, 0);
-      tone(659 + shift, 0.15, 'triangle', 0.17, 0.09);
-      tone(784 + shift, 0.24, 'sine', 0.18, 0.18);
+      const shift = Math.min(combo - 1, 5) * 32;
+      // Bright ascending major arpeggio + sparkling glockenspiel high bell
+      tone(523.25 + shift, 0.13, 'triangle', 0.18, 0);
+      tone(659.25 + shift, 0.14, 'triangle', 0.18, 0.07);
+      tone(783.99 + shift, 0.16, 'triangle', 0.19, 0.14);
+      tone(1046.5 + shift, 0.32, 'sine', 0.2, 0.21);
+      // Shimmer sparkle harmonic
+      tone(1567.98 + shift, 0.22, 'sine', 0.1, 0.25);
+      if (combo >= 3) {
+        tone(1318.5 + shift, 0.26, 'triangle', 0.14, 0.3);
+      }
     },
     playWrong() {
       // Gentle encouraging soft boop, never harsh

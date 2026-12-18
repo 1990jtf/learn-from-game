@@ -302,6 +302,136 @@ button, input {
 .anim-wiggle { animation: wiggleGentle 0.4s ease; }
 .anim-float { animation: floatBob 3.2s ease-in-out infinite; }
 
+/* ==========================================================
+   Juicy Correct-Answer Celebration ("答对啦！" Burst)
+   ========================================================== */
+@keyframes burstBannerPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(-8deg); }
+  22% { opacity: 1; transform: translate(-50%, -50%) scale(1.16) rotate(3deg); }
+  36% { opacity: 1; transform: translate(-50%, -50%) scale(0.97) rotate(-1deg); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.03) rotate(0deg); }
+  82% { opacity: 1; transform: translate(-50%, -54%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -68%) scale(0.88); }
+}
+
+@keyframes raySpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.6); opacity: 0; }
+  20% { opacity: 0.9; transform: translate(-50%, -50%) rotate(35deg) scale(1.08); }
+  85% { opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) rotate(150deg) scale(1.22); opacity: 0; }
+}
+
+@keyframes shellCelebratePulse {
+  0% { box-shadow: var(--shadow-card); }
+  35% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.35), 0 0 42px rgba(251, 191, 36, 0.55); }
+  100% { box-shadow: var(--shadow-card); }
+}
+
+@keyframes hudPop {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.3); }
+}
+
+@keyframes nextBtnPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.celebrate-pulse {
+  animation: shellCelebratePulse 0.9s ease-out;
+}
+
+.hud-pop {
+  animation: hudPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.next-btn-pulse {
+  animation: nextBtnPulse 1.3s ease-in-out infinite;
+}
+
+.correct-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9500;
+  overflow: hidden;
+}
+
+.burst-rays {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(253, 224, 71, 0.52) 0deg 15deg,
+    rgba(255, 255, 255, 0) 15deg 30deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0) 70%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0) 70%);
+  animation: raySpin 1.4s ease-out forwards;
+}
+
+.burst-card {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 34px 20px;
+  border-radius: 34px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef08a 45%, #bbf7d0 100%);
+  border: 5px solid #ffffff;
+  box-shadow: 0 22px 48px rgba(245, 158, 11, 0.35), 0 8px 0 #22c55e;
+  animation: burstBannerPop 1.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.burst-card.is-mega {
+  background: linear-gradient(135deg, #fef08a 0%, #fbcfe8 50%, #bae6fd 100%);
+  box-shadow: 0 24px 56px rgba(236, 72, 153, 0.38), 0 8px 0 #8b5cf6;
+}
+
+.burst-headline {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  color: #15803d;
+  text-shadow: 0 3px 0 #ffffff, 0 6px 14px rgba(22, 163, 74, 0.25);
+  white-space: nowrap;
+}
+
+.burst-card.is-mega .burst-headline {
+  color: #be185d;
+  text-shadow: 0 3px 0 #ffffff, 0 6px 16px rgba(190, 24, 93, 0.28);
+}
+
+.burst-combo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.32);
+}
+
+.flying-star-token {
+  position: fixed;
+  z-index: 9600;
+  font-size: 32px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.55));
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s ease;
+}
+
 .confetti-canvas {
   position: fixed;
   inset: 0;

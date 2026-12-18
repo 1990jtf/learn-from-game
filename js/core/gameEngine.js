@@ -192,6 +192,10 @@
 
       NS.AppState.recordQuestionResult(qIslandId, firstTry);
       NS.Audio.playCorrect(run.combo);
+      NS.Mascot.celebrateCorrect(run.combo);
+      if (NS.AppState.get().voiceOn) {
+        NS.Audio.speak(run.combo >= 2 ? `答对啦！${run.combo}连击太棒了！` : '答对啦！真棒！', false);
+      }
 
       const avatar = document.getElementById('coach-avatar');
       if (avatar) {
@@ -206,7 +210,7 @@
         slot.innerHTML = `
           <div class="feedback-banner is-correct">
             <span>🎉 ${praise}</span>
-            <button id="btn-next-q" class="btn-3d btn-green btn-sm">
+            <button id="btn-next-q" class="btn-3d btn-green btn-sm next-btn-pulse">
               ${isLast ? '领取宝箱 🎁' : '下一题 →'}
             </button>
           </div>

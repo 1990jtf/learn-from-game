@@ -176,6 +176,175 @@
       requestAnimationFrame(draw);
     },
 
+    launchStarBurst(combo = 1) {
+      if (typeof document === 'undefined') return;
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const cx = canvas.width * 0.5;
+      const cy = canvas.height * 0.44;
+      const count = Math.min(85, 38 + combo * 10);
+      const colors = ['#facc15', '#fb923c', '#38bdf8', '#22c55e', '#f472b6', '#a78bfa'];
+
+      const particles = Array.from({ length: count }, (_, idx) => {
+        const angle = (Math.PI * 2 * idx) / count + (Math.random() - 0.5) * 0.35;
+        const speed = 5 + Math.random() * 11;
+        const shape = idx % 3 === 0 ? 'star' : idx % 3 === 1 ? 'circle' : 'ribbon';
+        return {
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.5,
+          size: shape === 'star' ? 9 + Math.random() * 7 : 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.24,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape,
+          life: 1
+        };
+      });
+
+      function drawFiveStar(c, r) {
+        c.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const outerA = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+          const innerA = outerA + Math.PI / 5;
+          c.lineTo(Math.cos(outerA) * r, Math.sin(outerA) * r);
+          c.lineTo(Math.cos(innerA) * (r * 0.46), Math.sin(innerA) * (r * 0.46));
+        }
+        c.closePath();
+        c.fill();
+      }
+
+      let frame = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach((p) => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.98;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          p.life -= 0.019;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.shape === 'star') {
+            drawFiveStar(ctx, p.size);
+          } else if (p.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+          }
+          ctx.restore();
+        });
+        frame++;
+        if (alive && frame < 72) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(tick);
+    },
+
+    flyStarToHud() {
+      if (typeof document === 'undefined') return;
+      const target = document.querySelector('.stat-streak') || document.querySelector('.stat-stars');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const endX = rect.left + rect.width / 2;
+      const endY = rect.top + rect.height / 2;
+      const startX = window.innerWidth * 0.5;
+      const startY = window.innerHeight * 0.46;
+
+      ['⭐', '✨'].forEach((glyph, idx) => {
+        const el = document.createElement('div');
+        el.className = 'flying-star-token';
+        el.textContent = glyph;
+        el.style.left = `${startX + (idx === 0 ? -18 : 18)}px`;
+        el.style.top = `${startY}px`;
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+          const dx = endX - (startX + (idx === 0 ? -18 : 18));
+          const dy = endY - startY;
+          el.style.transform = `translate(${dx}px, ${dy}px) scale(0.45) rotate(240deg)`;
+          el.style.opacity = '0.2';
+        }, 50 + idx * 90);
+
+        setTimeout(() => {
+          el.remove();
+          if (idx === 0) {
+            target.classList.remove('hud-pop');
+            void target.offsetWidth;
+            target.classList.add('hud-pop');
+          }
+        }, 820 + idx * 90);
+      });
+    },
+
+    celebrateCorrect(combo = 1) {
+      if (typeof document === 'undefined') return;
+
+      // Remove any previous overlay cleanly
+      document.querySelectorAll('.correct-burst-layer').forEach((n) => n.remove());
+
+      const headlines = combo >= 4
+        ? ['👑 数学小天才！', '🌟 势不可挡！']
+        : combo === 3
+          ? ['🔥 超厉害！', '🚀 太神啦！']
+          : combo === 2
+            ? ['✨ 太棒啦！', '🎉 连续答对！']
+            : ['🎉 答对啦！', '🌟 真聪明！', '👏 好棒呀！'];
+
+      // Always lead with "答对啦！" on first correct answer so kids see the iconic callout immediately
+      const headline = combo === 1
+        ? '🎉 答对啦！'
+        : headlines[Math.floor(Math.random() * headlines.length)];
+
+      const isMega = combo >= 3;
+      const layer = document.createElement('div');
+      layer.className = 'correct-burst-layer';
+      layer.innerHTML = `
+        <div class="burst-rays"></div>
+        <div class="burst-card ${isMega ? 'is-mega' : ''}">
+          <div style="margin-bottom:-4px;">${this.renderSvg('cheering', 84)}</div>
+          <div class="burst-headline">${headline}</div>
+          ${combo >= 2
+            ? `<div class="burst-combo-pill">🔥 ${combo} 连击！超级棒！</div>`
+            : `<div style="font-size:15px;font-weight:900;color:#15803d;">⭐ 离通关又近一步啦！</div>`}
+        </div>
+      `;
+      document.body.appendChild(layer);
+
+      // Golden-green aura pulse on the game card
+      const shell = document.querySelector('.game-shell');
+      if (shell) {
+        shell.classList.remove('celebrate-pulse');
+        void shell.offsetWidth;
+        shell.classList.add('celebrate-pulse');
+      }
+
+      // Launch radial 5-point star fireworks + flying star to HUD
+      this.launchStarBurst(combo);
+      this.flyStarToHud();
+
+      setTimeout(() => {
+        layer.remove();
+      }, 1520);
+    },
+
     showToast(text) {
       if (typeof document === 'undefined') return;
       const container = document.getElementById('toast-container');
