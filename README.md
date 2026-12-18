@@ -29,8 +29,9 @@
 
 ## 🚀 如何开始玩
 
-- **在线畅玩（Cloudflare Pages）**：https://learn-from-game.pages.dev
-- **在线备用（GitHub Pages）**：https://1990jtf.github.io/learn-from-game/
+- **推荐在线畅玩**：https://math.infidea.app
+- **Cloudflare Pages 备用**：https://learn-from-game.pages.dev
+- **GitHub Pages 备用**：https://1990jtf.github.io/learn-from-game/
 - **本地免服务打开**：直接用浏览器（Chrome / Safari / Edge）双击打开 [index.html](./index.html) 即可畅玩！
 
 方式二（本地服务启动）：
